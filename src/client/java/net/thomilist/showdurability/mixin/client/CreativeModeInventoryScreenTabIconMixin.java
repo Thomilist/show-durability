@@ -32,22 +32,18 @@ public abstract class CreativeModeInventoryScreenTabIconMixin
     }
 
     @Inject( at = @At( "HEAD" ),
-             method = "extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V" )
+             method = "extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V" )
     protected void renderTabIconStart(
         final GuiGraphicsExtractor context,
-        final int mouseX,
-        final int mouseY,
         final CallbackInfo ci )
     {
         ((ShowDurabilityAccess) context).show_durability$setTabIconState( true );
     }
 
     @Inject( at = @At( "RETURN" ),
-             method = "extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V" )
+             method = "extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V" )
     protected void renderTabIconEnd(
         final GuiGraphicsExtractor context,
-        final int mouseX,
-        final int mouseY,
         final CallbackInfo ci )
     {
         ((ShowDurabilityAccess) context).show_durability$setTabIconState( false );
